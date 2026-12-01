@@ -2,7 +2,7 @@ import { Link, NavLink } from 'react-router-dom'
 import type { NavLinkRenderProps } from 'react-router-dom'
 import './Header.css'
 
-function Header() {
+function Header({ signedIn }: { signedIn: boolean }) {
   const linkClass = ({ isActive }: NavLinkRenderProps) =>
     'header__link' + (isActive ? ' header__link--active' : '')
 
@@ -13,16 +13,16 @@ function Header() {
       </div>
 
       <nav className="header__nav">
-        <NavLink to="/create" className={linkClass}>
-          Создать
+        <NavLink end to="/" className={linkClass}>
+          Каталог
         </NavLink>
         <NavLink to="/account" className={linkClass}>
-          Мой аккаунт
+          {signedIn ? 'Мой аккаунт' : 'Войти'}
         </NavLink>
       </nav>
 
       <div className="header__right">
-        <Link to="/create" className="header__button">Создать</Link>
+        <Link to="/create" className="header__button">Загрузить</Link>
       </div>
     </header>
   )

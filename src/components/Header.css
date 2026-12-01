@@ -66,3 +66,16 @@
 .header__button:hover {
   background: #444;
 }
+
+@media (max-width: 550px) {
+  .header {
+    min-height: 64px;
+    height: auto;
+    flex-wrap: wrap;
+    padding: .65rem 16px;
+    gap: .5rem;
+  }
+  .header__nav { order: 1; flex-basis: 100%; gap: 1rem; }
+  .header__left, .header__right { flex: initial; }
+  .header__button { padding-inline: .5rem; }
+}

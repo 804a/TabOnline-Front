@@ -1,48 +1,50 @@
-import { AlphaTabApi } from '@coderline/alphatab';
-import { useEffect, useRef, useState } from 'react';
+import { useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { api, ApiError, errorMessage } from '../api'
 
-export function Create() {
-  const elementRef = useRef<HTMLDivElement>(null);
-  const apiRef = useRef<AlphaTabApi | null>(null);
-  const [playerReady, setPlayerReady] = useState(false);
+const maxFileSize = 10 * 1024 * 1024
 
-  useEffect(() => {
-    if (!elementRef.current) return;
+export default function Create({ onSessionExpired }: { onSessionExpired: () => void }) {
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState('')
+  const navigate = useNavigate()
 
-    // Создаем экземпляр API
-    const api = new AlphaTabApi(elementRef.current, {
-      core: {
-        file: './public/song.gp', // Путь к файлу
-        fontDirectory: '/font/',   // Путь к шрифту Bravura
-      },
-      player: {
-        enablePlayer: true,
-        soundFont: '/soundfont/sonivox.sf2', // Путь к SoundFont
-      },
-    });
+  async function upload(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const file = form.get('file')
+    if (!(file instanceof File) || file.size === 0 || file.size > maxFileSize) {
+      setError('Выберите непустой файл размером до 10 МБ.')
+      return
+    }
 
-    apiRef.current = api;
-    api.playerReady.on(() => setPlayerReady(true));
-
-    // Очистка при размонтировании
-    return () => {
-      api.destroy();
-    };
-  }, []);
+    setError('')
+    setPending(true)
+    try {
+      const { id } = await api.upload(form)
+      navigate(`/tabs/${id}`)
+    } catch (failure) {
+      if (failure instanceof ApiError && failure.status === 401) onSessionExpired()
+      else if (failure instanceof ApiError && failure.status === 413) setError('Файл превышает 10 МБ.')
+      else setError(errorMessage(failure, 'Проверьте название, исполнителя и файл.'))
+    } finally {
+      setPending(false)
+    }
+  }
 
   return (
-    <div>
-      <button 
-        disabled={!playerReady} 
-        onClick={() => apiRef.current?.playPause()}
-      >
-        Play / Pause
-      </button>
-      {/* Этот div будет контейнером для нот */}
-      <div ref={elementRef} />
-    </div>
-  );
-  
+    <section className="page page--narrow">
+      <h1>Загрузить табулатуру</h1>
+      <form className="form" onSubmit={upload}>
+        <label>Название<input name="title" maxLength={255} required /></label>
+        <label>Исполнитель<input name="artist" maxLength={255} required /></label>
+        <label>
+          Файл Guitar Pro
+          <input name="file" type="file" accept=".gp,.gp3,.gp4,.gp5,.gpx" required />
+        </label>
+        <button type="submit" disabled={pending}>{pending ? 'Загружаем…' : 'Загрузить'}</button>
+      </form>
+      {error && <p role="alert" className="error">{error}</p>}
+    </section>
+  )
 }
-
-export default Create;

@@ -13,3 +13,43 @@ body {
   min-height: calc(100vh - 64px);
   padding: 24px 32px;
 }
+
+.page--wide { max-width: 1080px; margin-inline: auto; }
+.page--narrow { max-width: 520px; margin-inline: auto; }
+.page h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); margin-block: 0 1.25rem; }
+.page a { color: #184a88; }
+.page label { display: grid; gap: .4rem; font-weight: 600; }
+.page input { width: 100%; padding: .6rem .7rem; border: 1px solid #999; border-radius: 6px; background: white; }
+.page button {
+  justify-self: start;
+  border: 1px solid #222;
+  border-radius: 6px;
+  padding: .55rem .9rem;
+  background: #222;
+  color: #fff;
+  cursor: pointer;
+}
+.page button:disabled { opacity: .55; cursor: default; }
+.page button.secondary { margin-top: 1rem; background: white; color: #222; }
+.page input, .page button { font: inherit; }
+.form, .search { display: grid; gap: 1rem; }
+.search { grid-template-columns: minmax(0, 30rem) auto; align-items: end; }
+.form small { margin-top: -.6rem; color: #555; }
+.error { color: #9c201b; }
+.catalog { padding: 0; list-style: none; }
+.catalog li {
+  display: grid;
+  gap: .35rem;
+  border-bottom: 1px solid #ddd;
+  padding: .85rem 0;
+  overflow-wrap: anywhere;
+}
+.catalog li a { justify-self: start; font-weight: 600; }
+.catalog li span { color: #555; }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.player { margin-top: 1.25rem; }
+.score { margin-top: 1rem; overflow-x: auto; }
+
+@media (max-width: 550px) {
+  .page { padding-inline: 16px; }
+}
