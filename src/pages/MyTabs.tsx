@@ -38,15 +38,23 @@ function TabResults({ page, setPage, onSessionExpired }: ResultsProps) {
   const totalPages = result.page.totalPages
   return <>
     {result.content.length > 0 ? (
-      <ul className="tab-list">
+      <ul className="tab-list panel">
         {result.content.map((tab) => (
           <li key={tab.id}>
-            <Link to={'/tabs/' + tab.id}>{tab.title}</Link>
-            {tab.artist && <span>{tab.artist}</span>}
+            <Link to={'/tabs/' + tab.id}>
+              <span className="file-icon" aria-hidden="true"></span>
+              <span className="file-text">{tab.title}{tab.artist && <small>{tab.artist}</small>}</span>
+              <span className="file-arrow" aria-hidden="true"></span>
+            </Link>
           </li>
         ))}
       </ul>
-    ) : <p>{page > 0 ? 'На этой странице нет табулатур.' : 'У вас пока нет табулатур.'}</p>}
+    ) : (
+      <div className="panel empty">
+        <p>{page > 0 ? 'На этой странице нет табулатур.' : 'У вас пока нет табулатур.'}</p>
+        {page === 0 && <Link className="button button--quiet" to="/create">Загрузить файл</Link>}
+      </div>
+    )}
     {(totalPages > 1 || page > 0) && (
       <nav className="pagination" aria-label="Страницы моих табулатур">
         <button type="button" disabled={page === 0} onClick={() => setPage(Math.min(page - 1, Math.max(0, totalPages - 1)))}>Назад</button>
@@ -63,8 +71,8 @@ export default function MyTabs({ onSessionExpired }: { onSessionExpired: () => v
   const page = Number.isSafeInteger(rawPage) && rawPage >= 0 && rawPage <= 2_147_483_647 ? rawPage : 0
 
   return (
-    <section className="page page--wide">
-      <h1>Мои табулатуры</h1>
+    <section className="page">
+      <div className="page-heading"><h1>Мои табулатуры</h1></div>
       <TabResults
         key={page}
         page={page}

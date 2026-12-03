@@ -23,17 +23,21 @@ function TabDetails({ id, onSessionExpired }: { id: string; onSessionExpired: ()
   }, [id, attempt, onSessionExpired])
 
   return (
-    <section className="page page--wide">
-      <Link to="/my-tabs">← Мои табулатуры</Link>
+    <section className="page page--detail">
+      <Link className="text-link" to="/my-tabs">← Мои табулатуры</Link>
       {error && <>
         <p role="alert" className="error">{error}</p>
         <button onClick={() => { setError(''); setAttempt(attempt + 1) }}>Повторить</button>
       </>}
       {!tab && !error && <p role="status">Загружаем табулатуру…</p>}
       {tab && <>
-        <h1>{tab.title}</h1>
-        {tab.artist && <p>{tab.artist}</p>}
-        <a href={api.downloadUrl(tab.id)} download={tab.filename}>Скачать файл</a>
+        <div className="page-heading">
+          <div>
+            <h1>{tab.title}</h1>
+            {tab.artist && <p>{tab.artist}</p>}
+          </div>
+          <a className="button button--quiet" href={api.downloadUrl(tab.id)} download={tab.filename}>Скачать файл</a>
+        </div>
         <TabPlayer url={api.downloadUrl(tab.id)} />
       </>}
     </section>

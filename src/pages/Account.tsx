@@ -65,49 +65,53 @@ export default function Account({ user, onSessionChange }: Props) {
   if (user) {
     return (
       <section className="page page--narrow">
-        <h1>Мой аккаунт</h1>
-        <p>Логин <strong>{user.login}</strong></p>
-        <button type="button" disabled={pending} onClick={logout}>Выйти</button>
-        {error && <p role="alert" className="error">{error}</p>}
+        <div className="panel form-panel">
+          <h1>Мой аккаунт</h1>
+          <p>Логин <strong>{user.login}</strong></p>
+          <button type="button" disabled={pending} onClick={logout}>Выйти</button>
+          {error && <p role="alert" className="error">{error}</p>}
+        </div>
       </section>
     )
   }
 
   return (
     <section className="page page--narrow">
-      <h1>{registering ? 'Регистрация' : 'Вход'}</h1>
-      <form className="form" onSubmit={submit}>
-        <label>
-          Логин
-          <input
-            name="login" autoComplete="username" autoCapitalize="none" spellCheck={false}
-            aria-describedby={registering ? 'login-rules' : undefined}
-            readOnly={pending} pattern={registering ? '[A-Za-z0-9._\\-]{3,32}' : undefined} required
-          />
-        </label>
-        {registering && <small id="login-rules">3–32 символа. Латиница, цифры, точка, дефис или подчёркивание.</small>}
-        <label>
-          Пароль
-          <input
-            name="password" type="password" value={password} onChange={(event) => setPassword(event.target.value)}
-            autoComplete={registering ? 'new-password' : 'current-password'}
-            aria-describedby={registering ? 'password-rules' : undefined}
-            minLength={registering ? 8 : undefined} readOnly={pending} required
-          />
-        </label>
-        {registering && <small id="password-rules">От 8 символов, максимум 72 байта.</small>}
-        <button type="submit" disabled={pending}>{registering ? 'Зарегистрироваться' : 'Войти'}</button>
-      </form>
-      {notice && <p role="status">{notice}</p>}
-      {error && <p role="alert" className="error">{error}</p>}
-      <button type="button" className="secondary" disabled={pending} onClick={() => {
-        setError('')
-        setNotice('')
-        setPassword('')
-        setRegistering(!registering)
-      }}>
-        {registering ? 'У меня есть аккаунт' : 'Создать аккаунт'}
-      </button>
+      <div className="panel form-panel">
+        <h1>{registering ? 'Регистрация' : 'Вход'}</h1>
+        <form className="form" onSubmit={submit}>
+          <label>
+            Логин
+            <input
+              name="login" autoComplete="username" autoCapitalize="none" spellCheck={false}
+              aria-describedby={registering ? 'login-rules' : undefined}
+              readOnly={pending} pattern={registering ? '[A-Za-z0-9._\\-]{3,32}' : undefined} required
+            />
+          </label>
+          {registering && <small id="login-rules">3–32 символа. Латиница, цифры, точка, дефис или подчёркивание.</small>}
+          <label>
+            Пароль
+            <input
+              name="password" type="password" value={password} onChange={(event) => setPassword(event.target.value)}
+              autoComplete={registering ? 'new-password' : 'current-password'}
+              aria-describedby={registering ? 'password-rules' : undefined}
+              minLength={registering ? 8 : undefined} readOnly={pending} required
+            />
+          </label>
+          {registering && <small id="password-rules">От 8 символов, максимум 72 байта.</small>}
+          <button type="submit" disabled={pending}>{registering ? 'Зарегистрироваться' : 'Войти'}</button>
+        </form>
+        {notice && <p role="status">{notice}</p>}
+        {error && <p role="alert" className="error">{error}</p>}
+        <button type="button" className="secondary" disabled={pending} onClick={() => {
+          setError('')
+          setNotice('')
+          setPassword('')
+          setRegistering(!registering)
+        }}>
+          {registering ? 'У меня есть аккаунт' : 'Создать аккаунт'}
+        </button>
+      </div>
     </section>
   )
 }

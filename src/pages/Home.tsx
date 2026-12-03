@@ -5,17 +5,21 @@ const TabPlayer = lazy(() => import('../components/TabPlayer'))
 
 export default function Home() {
   return (
-    <section className="page page--wide">
-      <h1>Табулатуры Guitar Pro</h1>
-      <p>Откройте пример или войдите, чтобы загрузить свои табулатуры.</p>
-      <div className="home-actions">
-        <Link to="/create" className="primary-link">Загрузить</Link>
-        <Link to="/account">Войти в аккаунт</Link>
+    <section className="page home">
+      <div className="home__intro">
+        <h1>Табулатуры <span>Guitar Pro</span></h1>
+        <p>Откройте демо или войдите, чтобы сохранить свои табулатуры и сыграть их в плеере.</p>
+        <div className="home-actions">
+          <Link to="/create" className="button button--primary">
+            <span aria-hidden="true">+</span>Загрузить
+          </Link>
+          <Link to="/account" className="button button--quiet">Войти в аккаунт</Link>
+        </div>
       </div>
+
       <section className="preview" aria-label="Пример табулатуры">
-        <h2>Пример табулатуры</h2>
-        <Suspense fallback={<p role="status">Загружаем ноты…</p>}>
-          <TabPlayer url="/song.gp" />
+        <Suspense fallback={<p role="status" className="preview__loading">Загружаем ноты…</p>}>
+          <TabPlayer url="/song.gp" title="Пример табулатуры" />
         </Suspense>
       </section>
     </section>
