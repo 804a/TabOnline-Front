@@ -33,7 +33,8 @@ export default function Account({ user, onSessionChange }: Props) {
         const profile = await api.login(login, password)
         setPassword('')
         onSessionChange(profile)
-        if (location.state?.from === '/create') navigate('/create', { replace: true })
+        const from = location.state?.from
+        navigate(typeof from === 'string' ? from : '/my-tabs', { replace: true })
       }
     } catch (failure) {
       const status = failure instanceof ApiError ? failure.status : undefined
@@ -53,7 +54,7 @@ export default function Account({ user, onSessionChange }: Props) {
     try {
       await api.logout()
       onSessionChange(null)
-      navigate('/account', { replace: true })
+      navigate('/', { replace: true })
     } catch (failure) {
       setError(errorMessage(failure, 'Не удалось выйти из аккаунта.'))
     } finally {

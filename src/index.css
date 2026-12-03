@@ -32,21 +32,30 @@ body {
 .page button:disabled { opacity: .55; cursor: default; }
 .page button.secondary { margin-top: 1rem; background: white; color: #222; }
 .page input, .page button { font: inherit; }
-.form, .search { display: grid; gap: 1rem; }
-.search { grid-template-columns: minmax(0, 30rem) auto; align-items: end; }
+.form { display: grid; gap: 1rem; }
 .form small { margin-top: -.6rem; color: #555; }
 .error { color: #9c201b; }
-.catalog { padding: 0; list-style: none; }
-.catalog li {
+.tab-list { padding: 0; list-style: none; }
+.tab-list li {
   display: grid;
   gap: .35rem;
   border-bottom: 1px solid #ddd;
   padding: .85rem 0;
   overflow-wrap: anywhere;
 }
-.catalog li a { justify-self: start; font-weight: 600; }
-.catalog li span { color: #555; }
+.tab-list li a { justify-self: start; font-weight: 600; }
+.tab-list li span { color: #555; }
 .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1rem; }
+.page a.primary-link {
+  display: inline-block;
+  padding: .55rem .9rem;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  text-decoration: none;
+}
+.preview { margin-top: 2rem; }
 .player { margin-top: 1.25rem; }
 .score { margin-top: 1rem; overflow-x: auto; }
 

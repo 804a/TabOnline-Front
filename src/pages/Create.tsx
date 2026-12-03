@@ -36,8 +36,8 @@ export default function Create({ onSessionExpired }: { onSessionExpired: () => v
     <section className="page page--narrow">
       <h1>Загрузить табулатуру</h1>
       <form className="form" onSubmit={upload}>
-        <label>Название<input name="title" maxLength={255} required /></label>
-        <label>Исполнитель<input name="artist" maxLength={255} required /></label>
+        <label>Название (необязательно)<input name="title" maxLength={255} placeholder="Имя файла по умолчанию" /></label>
+        <label>Исполнитель (необязательно)<input name="artist" maxLength={255} /></label>
         <label>
           Файл Guitar Pro
           <input name="file" type="file" accept=".gp,.gp3,.gp4,.gp5,.gpx" required />

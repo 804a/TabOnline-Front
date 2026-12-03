@@ -13,15 +13,15 @@ function Header({ signedIn }: { signedIn: boolean }) {
       </div>
 
       <nav className="header__nav">
-        <NavLink end to="/" className={linkClass}>
-          Каталог
-        </NavLink>
-        <NavLink to="/account" className={linkClass}>
-          {signedIn ? 'Мой аккаунт' : 'Войти'}
+        <NavLink to="/my-tabs" className={linkClass}>
+          Мои табулатуры
         </NavLink>
       </nav>
 
       <div className="header__right">
+        <NavLink to="/account" className={linkClass}>
+          {signedIn ? 'Мой аккаунт' : 'Войти'}
+        </NavLink>
         <Link to="/create" className="header__button">Загрузить</Link>
       </div>
     </header>

@@ -20,6 +20,8 @@
 
 .header__right {
   justify-content: flex-end;
+  gap: 1rem;
+  white-space: nowrap;
 }
 
 .header__logo {
@@ -77,5 +79,6 @@
   }
   .header__nav { order: 1; flex-basis: 100%; gap: 1rem; }
   .header__left, .header__right { flex: initial; }
+  .header__right { gap: .6rem; }
   .header__button { padding-inline: .5rem; }
 }

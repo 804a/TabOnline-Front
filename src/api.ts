@@ -65,8 +65,8 @@ export const api = {
     await post('/auth/logout')
   },
 
-  listTabs(query: string, page: number, signal: AbortSignal) {
-    const params = new URLSearchParams({ query, page: String(page), size: '10' })
+  listTabs(page: number, signal: AbortSignal) {
+    const params = new URLSearchParams({ page: String(page), size: '10' })
     return get<TabPage>(`/tabs?${params}`, signal)
   },
 
@@ -89,7 +89,7 @@ export function errorMessage(error: unknown, fallback: string) {
     return 'Сессия изменилась. Повторите действие.'
   }
   if (!(error instanceof ApiError) || error.status >= 500) {
-    return 'Не удалось связаться с сервером. Попробуйте ещё раз.'
+    return 'Сервер TabOnline недоступен. Проверьте запуск бэкенда и повторите попытку.'
   }
   return fallback
 }

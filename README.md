@@ -1,32 +1,15 @@
-# React + TypeScript + Vite
+# TabOnline Front
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React-интерфейс для просмотра и воспроизведения файлов Guitar Pro. На главной есть демо. После входа доступен личный список табулатур.
 
-Currently, two official plugins are available:
+## Запуск вместе с сервером
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Положите TabOnline-Front и TabOnline-Back рядом. В папке TabOnline-Back выполните `docker compose up --build -d --wait --wait-timeout 240`.
 
-## React Compiler
+Откройте http://127.0.0.1:5173/. Инструкции для Windows, macOS и Linux лежат в папке `docs` репозитория TabOnline-Back.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Разработка фронтенда
 
-## Expanding the Oxlint configuration
+Установите Node.js 24 и запустите сервер на порту 8081. В этой папке выполните `npm ci --include=dev --include=optional` и `npm run dev`. Vite пересылает запросы `/api` на http://127.0.0.1:8081. Если порт 5173 занят контейнером `frontend`, остановите его перед запуском Vite.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Для проверки кода используйте `npm run lint` и `npm run build`. Для браузерных тестов укажите через `TABONLINE_E2E_URL` адрес тестового Docker-стека с отдельной базой и выполните `npm run test:e2e`. Без этой переменной Playwright сам поднимает собранный фронтенд на 5174 и обращается к API на 8082.
